@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+/* Small sane defaults (no @apply to avoid Tailwind v4 apply issues) */
+:root {
+  --bg: #0b1020;
+  --fg: #e2e8f0;
+  --muted: color-mix(in oklab, #cbd5e1 80%, transparent);
+  --panel: color-mix(in oklab, #ffffff 6%, transparent);
+  --panel-2: color-mix(in oklab, #000000 30%, transparent);
+  --border: color-mix(in oklab, #ffffff 12%, transparent);
+  --border-strong: color-mix(in oklab, #ffffff 22%, transparent);
+  color-scheme: dark;
+}
+
+html.theme-dark {
+  --bg: #020617;
+  --fg: #e2e8f0;
+  --muted: color-mix(in oklab, #cbd5e1 80%, transparent);
+  --panel: color-mix(in oklab, #ffffff 6%, transparent);
+  --panel-2: color-mix(in oklab, #000000 30%, transparent);
+  --border: color-mix(in oklab, #ffffff 12%, transparent);
+  --border-strong: color-mix(in oklab, #ffffff 22%, transparent);
+  color-scheme: dark;
+}
+
+html.theme-light {
+  --bg: #f8fafc;
+  --fg: #0f172a;
+  --muted: #334155;
+  --panel: #ffffff;
+  --panel-2: #f1f5f9;
+  --border: color-mix(in oklab, #0f172a 12%, transparent);
+  --border-strong: color-mix(in oklab, #0f172a 20%, transparent);
+  color-scheme: light;
+}
+
+/* Light theme: many pages still use Tailwind slate text utilities tuned for dark UI.
+   Override the common ones so content stays readable without refactoring every file. */
+html.theme-light .text-slate-300\/80,
+html.theme-light .text-slate-300\/70,
+html.theme-light .text-slate-300 {
+  color: var(--muted) !important;
+}
+
+html.theme-light .text-slate-200,
+html.theme-light .text-slate-100 {
+  color: var(--fg) !important;
+}
+
+/* Light theme: many components still use dark-tuned translucent panels/borders. */
+html.theme-light .border-white\/10 {
+  border-color: var(--border) !important;
+}
+
+html.theme-light .border-white\/20 {
+  border-color: var(--border-strong) !important;
+}
+
+html.theme-light .bg-white\/5 {
+  background: var(--panel) !important;
+}
+
+html.theme-light .bg-black\/30 {
+  background: var(--panel-2) !important;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+}
+
+.panel-2 {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+.muted {
+  color: var(--muted);
+}
